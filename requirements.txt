@@ -1,0 +1,4 @@
+flask==3.0.3
+pyzbar==0.1.9
+pillow==10.4.0
+pytesseract==0.3.13
