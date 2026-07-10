@@ -22,13 +22,18 @@ Deploy for free on Render.com, Railway, or Fly.io (all have a free web-service t
 from flask import Flask, request, jsonify
 from pyzbar.pyzbar import decode as decode_barcodes
 from PIL import Image
-import pillow_heif
 import pytesseract
 import fitz  # PyMuPDF
 import io
 
-# Registers HEIC/HEIF support with Pillow (iPhone photos default to this format)
-pillow_heif.register_heif_opener()
+# HEIC/HEIF support (iPhone photos) is optional — only needed if you're not
+# using PDFs. If the package isn't installed, we just skip HEIC support
+# instead of crashing the whole service.
+try:
+    import pillow_heif
+    pillow_heif.register_heif_opener()
+except ImportError:
+    pass
 
 app = Flask(__name__)
 
